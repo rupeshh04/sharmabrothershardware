@@ -10,7 +10,7 @@ A responsive, multi-page static website built with HTML, CSS, and vanilla JavaSc
 - `css/style.css` – Complete design system, responsive grids, high-contrast typography, and lightbox styles
 - `js/main.js` – Accessible mobile navigation, dynamic year, catalog search/filtering, and image preview lightbox
 - `assets/shop-banner.webp` – Shop banner (`2048×752`)
-- `assets/brands/*.svg` – Crisp brand logo badges (`200×64` SVG) for the 12 brands
+- `assets/brands/*.svg` – Crisp brand logo badges (`15` brands including featured Authorised Partners: **Xtra Power**, **SGW**, and **HiMAX**)
 - `assets/products/*.webp` – Studio product photos (`800×600` WebP) across all 6 categories
 
 ## Run locally

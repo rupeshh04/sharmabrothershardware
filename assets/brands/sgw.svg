@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="SGW">
+  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" fill="#0d47a1"/>
+  <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" fill="none" stroke="#f5b914" stroke-width="3"/>
+  <circle cx="32" cy="32" r="6" fill="#f5b914"/>
+  <text x="68" y="45" font-family="Arial Black, Impact, sans-serif" font-size="40" font-weight="900" letter-spacing="3" fill="#0d47a1">SGW</text>
+  <rect x="68" y="49" width="136" height="4" rx="2" fill="#f5b914"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="HiMAX">
+  <rect x="6" y="11" width="208" height="42" rx="6" fill="#111318"/>
+  <rect x="6" y="11" width="14" height="42" rx="3" fill="#ff5722"/>
+  <text x="117" y="43" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="31" font-weight="900" letter-spacing="2" fill="#ffffff">Hi<tspan fill="#ff7043">MAX</tspan></text>
+</svg>
