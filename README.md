@@ -1,28 +1,26 @@
 # Sharma Brothers – Static Website
 
-A simple, responsive, multi-page static website built with HTML, CSS and vanilla JavaScript.
+A responsive, multi-page static website built with HTML, CSS, and vanilla JavaScript for **Sharma Brothers – Tools and Hardware Hub** (Jalalpur).
 
 ## Files
-- `index.html` – Home page
-- `products.html` – Product categories and enquiry links
-- `about.html` – About the shop
-- `contact.html` – Phone, WhatsApp and directions
-- `css/style.css` – All styles
-- `js/main.js` – Mobile navigation and current year
-- `assets/shop-banner.webp` – Your supplied shop banner
+- `index.html` – Home page with shop banner, 6 categories, and featured product showcase
+- `products.html` – Full 18-product catalog with live search, category filter tabs, image zoom lightbox, and pre-filled WhatsApp enquiries
+- `about.html` – About the shop and category highlights
+- `contact.html` – Phone, WhatsApp, shop address, and Google Maps link
+- `css/style.css` – Complete design system, responsive grids, high-contrast typography, and lightbox styles
+- `js/main.js` – Accessible mobile navigation, dynamic year, catalog search/filtering, and image preview lightbox
+- `assets/shop-banner.webp` – Shop banner (`2048×752`)
+- `assets/products/*.webp` – Studio product photos (`800×600` WebP) across all 6 categories
 
 ## Run locally
-1. Extract the ZIP file.
-2. Open `index.html` in a web browser.
-
-No installation, database, backend or build process is required.
+Open `index.html` in a web browser, or serve the folder with any static server. No build process, backend, or database is required.
 
 ## Edit later
-- Change page text in the `.html` files.
-- Change colours and layout in `css/style.css`.
-- Replace `assets/shop-banner.webp` with an updated image using the same filename, or update the image path in the HTML.
-- Update the phone number and address in the HTML files.
-- Add real product photos and product details to `products.html`.
+- Replace any image in `assets/products/` using the same filename to swap in actual in-shop photographs.
+- Add or update product details, categories, and WhatsApp enquiry messages in `products.html`.
+- Update the "Brands we deal in" list in `index.html`, `products.html`, and `about.html` to match the exact brands stocked by the shop.
+- Update contact details (phone, WhatsApp number, and address) across the `.html` files.
+- Adjust theme colors and layout rules in `css/style.css`.
 
-## Important
-The product page currently lists the shop's categories and illustrative examples only. It does not claim that any specific product, model or brand is currently in stock. Confirm product availability and pricing with the shop.
+## Note on availability & pricing
+Product images represent the tool and hardware categories dealt in by the shop. Exact brands, sizes, ratings, current stock, and pricing should be confirmed directly with Sharma Brothers via phone or WhatsApp.
