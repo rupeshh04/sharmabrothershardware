@@ -2020,6 +2020,19 @@ input:focus-visible {
   margin: 0;
 }
 
+.footer-gst {
+  color: var(--yellow) !important;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  font-size: 12px !important;
+}
+
+.gst-number {
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+}
+
 .footer-bottom {
   border-top: 1px solid #292c32;
   padding: 18px 0;
