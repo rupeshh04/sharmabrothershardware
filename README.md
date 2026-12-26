@@ -10,6 +10,7 @@ A responsive, multi-page static website built with HTML, CSS, and vanilla JavaSc
 - `css/style.css` – Complete design system, responsive grids, high-contrast typography, and lightbox styles
 - `js/main.js` – Accessible mobile navigation, dynamic year, catalog search/filtering, and image preview lightbox
 - `assets/shop-banner.webp` – Shop banner (`2048×752`)
+- `assets/brands/*.svg` – Crisp brand logo badges (`200×64` SVG) for the 12 brands
 - `assets/products/*.webp` – Studio product photos (`800×600` WebP) across all 6 categories
 
 ## Run locally
@@ -18,7 +19,7 @@ Open `index.html` in a web browser, or serve the folder with any static server. 
 ## Edit later
 - Replace any image in `assets/products/` using the same filename to swap in actual in-shop photographs.
 - Add or update product details, categories, and WhatsApp enquiry messages in `products.html`.
-- Update the "Brands we deal in" list in `index.html`, `products.html`, and `about.html` to match the exact brands stocked by the shop.
+- Update the "Authorised brands" list in `index.html`, `products.html`, and `about.html` so it only displays brands for which the shop holds active dealership/authorization. Replace files in `assets/brands/` with official distributor-kit logos using the same filenames if desired.
 - Update contact details (phone, WhatsApp number, and address) across the `.html` files.
 - Adjust theme colors and layout rules in `css/style.css`.
 

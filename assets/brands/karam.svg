@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" role="img" aria-label="Karam">
+  <path d="M30 11 L46 17 V31 C46 42 39 49 30 53 C21 49 14 42 14 31 V17 Z" fill="#1a7a42"/>
+  <path d="M23 32 L28 37 L38 26" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="42" font-family="Arial Black, Helvetica, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5" fill="#1a7a42">KARAM</text>
+</svg>

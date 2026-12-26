@@ -1045,12 +1045,12 @@ input:focus-visible {
   background: var(--white);
   border: 1px solid var(--line);
   border-top: 3px solid var(--brand-accent, var(--ink));
-  border-radius: 6px;
-  padding: 20px 18px;
+  border-radius: 8px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -1061,11 +1061,41 @@ input:focus-visible {
   box-shadow: var(--shadow-md);
 }
 
-.brand-wordmark {
-  font: 900 28px/1 var(--heading);
-  letter-spacing: 0.9px;
+.brand-logo-wrap {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.brand-logo {
+  max-width: 100%;
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.authorised-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e8f6ee;
+  color: #145a32;
+  border: 1px solid #b9e2c9;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: var(--ink);
+  line-height: 1.2;
+}
+
+.authorised-badge .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.6;
 }
 
 .brand-tag {
@@ -1075,7 +1105,8 @@ input:focus-visible {
 }
 
 .brand-enquire {
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 4px;
   font-size: 11.5px;
   font-weight: 700;
   color: var(--amber-text);
@@ -1086,6 +1117,30 @@ input:focus-visible {
 
 .brand-tile:hover .brand-enquire {
   text-decoration: underline;
+}
+
+.authorised-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ink);
+  color: var(--white);
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+}
+
+.authorised-strip .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--yellow);
+  flex-shrink: 0;
+}
+
+.authorised-strip strong {
+  color: var(--yellow);
 }
 
 .brands-note {
@@ -1103,58 +1158,73 @@ input:focus-visible {
   margin-bottom: 34px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand-strip-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
+}
+
+.brand-strip-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .brand-strip-head strong {
-  font: 800 18px/1 var(--heading);
+  font: 800 20px/1 var(--heading);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--ink);
 }
 
-.brand-strip-head span {
+.brand-strip-head > span {
   font-size: 12px;
   color: var(--muted);
 }
 
 .brand-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .brand-chip {
-  font: 800 13px/1 var(--heading);
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: var(--ink);
   background: var(--paper);
-  border: 1px solid #d5d5ce;
-  border-radius: 4px;
-  padding: 8px 12px;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  border: 1px solid #d8d8d1;
+  border-radius: 6px;
+  padding: 10px 10px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.brand-chip img {
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+  display: block;
 }
 
 .brand-chip:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--yellow);
+  background: var(--white);
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Compact brand bar (about.html) */
 .brands-compact {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   margin-top: 24px;
 }
 
@@ -1164,8 +1234,13 @@ input:focus-visible {
   text-align: center;
 }
 
-.brands-compact .brand-wordmark {
-  font-size: 21px;
+.brands-compact .brand-logo-wrap {
+  height: 40px;
+  justify-content: center;
+}
+
+.brands-compact .brand-logo {
+  height: 32px;
 }
 
 .brands-compact .brand-tag {
@@ -1572,7 +1647,8 @@ input:focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .brands-compact {
+  .brands-compact,
+  .brand-chips {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -1766,20 +1842,23 @@ input:focus-visible {
   }
 
   .brands-grid,
-  .brands-compact {
+  .brands-compact,
+  .brand-chips {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .brand-wordmark {
-    font-size: 22px;
+  .brand-logo {
+    height: 36px;
   }
 
   .brand-chip {
-    min-height: 38px;
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 13px;
+    min-height: 48px;
+    padding: 8px;
+  }
+
+  .brand-chip img {
+    height: 26px;
   }
 
   .product-body {
@@ -1986,9 +2065,14 @@ input:focus-visible {
   }
 
   .brands-grid,
-  .brands-compact {
+  .brands-compact,
+  .brand-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .brand-logo {
+    height: 34px;
   }
 
   .brand-tile {

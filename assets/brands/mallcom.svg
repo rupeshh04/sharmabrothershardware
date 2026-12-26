@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" role="img" aria-label="Mallcom">
+  <path d="M12 40 C12 24 22 15 32 15 C42 15 52 24 52 40 Z" fill="#d35400"/>
+  <rect x="8" y="39" width="48" height="6" rx="3" fill="#111318"/>
+  <text x="62" y="41" font-family="Arial Black, Helvetica, sans-serif" font-size="23" font-weight="900" letter-spacing="0.8" fill="#111318">MALLCOM</text>
+  <rect x="62" y="46" width="126" height="3" rx="1.5" fill="#d35400"/>
+</svg>
