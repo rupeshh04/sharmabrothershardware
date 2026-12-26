@@ -1,6 +1,6 @@
 # Sharma Brothers – Static Website
 
-A responsive, multi-page static website built with HTML, CSS, and vanilla JavaScript for **Sharma Brothers – Tools and Hardware Hub** (Jalalpur).
+A responsive, multi-page static website built with HTML, CSS, and vanilla JavaScript for **Sharma Brothers – Tools and Hardware Hub** (Nagra - Kanhauli Rd, near Gandhi Seva Ashram, Chhapra, Bangra, Bihar 841412).
 
 ## Files
 - `index.html` – Home page with shop banner, 6 categories, and featured product showcase
