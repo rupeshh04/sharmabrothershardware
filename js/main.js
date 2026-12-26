@@ -148,6 +148,7 @@ if (productCards.length > 0 && filterButtons.length > 0) {
 // Product image lightbox preview
 const lightbox = document.getElementById('product-lightbox');
 if (lightbox) {
+  const lbMedia = lightbox.querySelector('.lightbox-media');
   const lbImg = lightbox.querySelector('.lightbox-img');
   const lbTitle = lightbox.querySelector('.lightbox-title');
   const lbCategory = lightbox.querySelector('.lightbox-category');
@@ -155,6 +156,23 @@ if (lightbox) {
   const lbEnquire = lightbox.querySelector('.lightbox-enquire');
   const lbClose = lightbox.querySelector('.lightbox-close');
   let lastTrigger = null;
+
+  function openLightbox({ src, alt, title, category, desc, href, contain, trigger }) {
+    if (lbImg) {
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+    }
+    if (lbMedia) lbMedia.classList.toggle('is-contain', Boolean(contain));
+    if (lbTitle) lbTitle.textContent = title || '';
+    if (lbCategory) lbCategory.textContent = category || '';
+    if (lbDesc) lbDesc.textContent = desc || '';
+    if (lbEnquire && href) lbEnquire.href = href;
+
+    lastTrigger = trigger || null;
+    lightbox.hidden = false;
+    document.body.classList.add('modal-open');
+    if (lbClose) lbClose.focus();
+  }
 
   function closeLightbox() {
     lightbox.hidden = true;
@@ -175,19 +193,16 @@ if (lightbox) {
       const descEl = card.querySelector('.product-desc');
       const waLink = card.querySelector('.product-enquire');
 
-      if (img && lbImg) {
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt;
-      }
-      if (lbTitle && titleEl) lbTitle.textContent = titleEl.textContent;
-      if (lbCategory && catEl) lbCategory.textContent = catEl.textContent;
-      if (lbDesc && descEl) lbDesc.textContent = descEl.textContent;
-      if (lbEnquire && waLink) lbEnquire.href = waLink.href;
-
-      lastTrigger = trigger;
-      lightbox.hidden = false;
-      document.body.classList.add('modal-open');
-      if (lbClose) lbClose.focus();
+      openLightbox({
+        src: img ? (img.currentSrc || img.src) : '',
+        alt: img ? img.alt : '',
+        title: titleEl ? titleEl.textContent : '',
+        category: catEl ? catEl.textContent : '',
+        desc: descEl ? descEl.textContent : '',
+        href: waLink ? waLink.href : 'https://wa.me/916203340195',
+        contain: false,
+        trigger
+      });
     });
   });
 
@@ -206,4 +221,183 @@ if (lightbox) {
       closeLightbox();
     }
   });
+
+  // Expose helper for shop gallery slider zoom button
+  window.openGalleryLightbox = openLightbox;
+}
+
+// Responsive Shop Photo Gallery Slider (index.html)
+const shopSlider = document.querySelector('[data-slider]');
+if (shopSlider) {
+  const track = shopSlider.querySelector('.slider-track');
+  const slides = Array.from(shopSlider.querySelectorAll('.slider-slide'));
+  const thumbs = Array.from(shopSlider.querySelectorAll('.slider-thumb'));
+  const prevBtn = shopSlider.querySelector('.slider-prev');
+  const nextBtn = shopSlider.querySelector('.slider-next');
+  const counterEl = document.getElementById('slider-counter');
+  const titleEl = document.getElementById('slider-title');
+  const descEl = document.getElementById('slider-desc');
+  const toggleBtn = shopSlider.querySelector('.slider-toggle');
+  const zoomBtn = shopSlider.querySelector('.slider-zoom');
+  const viewport = shopSlider.querySelector('.slider-viewport');
+
+  let index = 0;
+  let timerId = null;
+  let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isHovered = false;
+  let touchStartX = 0;
+  let touchDeltaX = 0;
+
+  function renderSlide(nextIndex) {
+    index = (nextIndex + slides.length) % slides.length;
+    if (track) {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === index);
+      slide.setAttribute('aria-hidden', String(i !== index));
+    });
+    thumbs.forEach((thumb, i) => {
+      const active = i === index;
+      thumb.classList.toggle('is-active', active);
+      thumb.setAttribute('aria-selected', String(active));
+      if (active) {
+        thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+    const activeSlide = slides[index];
+    if (counterEl) counterEl.textContent = `${index + 1} / ${slides.length}`;
+    if (titleEl && activeSlide) titleEl.textContent = activeSlide.dataset.title || '';
+    if (descEl && activeSlide) descEl.textContent = activeSlide.dataset.desc || '';
+  }
+
+  function updateToggleUI() {
+    if (!toggleBtn) return;
+    toggleBtn.textContent = isPaused ? 'Play' : 'Pause';
+    toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Resume auto-slide' : 'Pause auto-slide');
+  }
+
+  function stopAuto() {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (isPaused || isHovered || slides.length < 2) return;
+    timerId = window.setInterval(() => {
+      renderSlide(index + 1);
+    }, 4500);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      renderSlide(index - 1);
+      startAuto();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      renderSlide(index + 1);
+      startAuto();
+    });
+  }
+
+  thumbs.forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      const target = Number(thumb.dataset.slide);
+      if (!Number.isNaN(target)) {
+        renderSlide(target);
+        startAuto();
+      }
+    });
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      updateToggleUI();
+      if (isPaused) stopAuto();
+      else startAuto();
+    });
+  }
+
+  if (zoomBtn) {
+    zoomBtn.addEventListener('click', () => {
+      const slide = slides[index];
+      const img = slide ? slide.querySelector('.slider-img') : null;
+      if (!img || !window.openGalleryLightbox) return;
+      stopAuto();
+      window.openGalleryLightbox({
+        src: img.currentSrc || img.src,
+        alt: img.alt,
+        title: slide.dataset.title || 'Shop Photo',
+        category: `Inside Sharma Brothers (${index + 1} / ${slides.length})`,
+        desc: slide.dataset.desc || '',
+        href: 'https://wa.me/916203340195?text=Hello%20Sharma%20Brothers%2C%20I%20saw%20your%20shop%20photo%20and%20want%20to%20enquire.',
+        contain: true,
+        trigger: zoomBtn
+      });
+    });
+  }
+
+  shopSlider.addEventListener('mouseenter', () => {
+    isHovered = true;
+    stopAuto();
+  });
+
+  shopSlider.addEventListener('mouseleave', () => {
+    isHovered = false;
+    startAuto();
+  });
+
+  shopSlider.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      renderSlide(index - 1);
+      startAuto();
+    } else if (event.key === 'ArrowRight') {
+      renderSlide(index + 1);
+      startAuto();
+    }
+  });
+
+  // Touch swipe support on mobile
+  if (viewport) {
+    viewport.addEventListener('touchstart', (event) => {
+      touchStartX = event.touches[0].clientX;
+      touchDeltaX = 0;
+      stopAuto();
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (event) => {
+      touchDeltaX = event.touches[0].clientX - touchStartX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      if (Math.abs(touchDeltaX) > 45) {
+        renderSlide(touchDeltaX < 0 ? index + 1 : index - 1);
+      }
+      touchDeltaX = 0;
+      startAuto();
+    });
+  }
+
+  // Also allow tapping active photo directly to zoom
+  slides.forEach((slide) => {
+    const img = slide.querySelector('.slider-img');
+    if (img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        if (zoomBtn) zoomBtn.click();
+      });
+    }
+  });
+
+  renderSlide(0);
+  updateToggleUI();
+  startAuto();
 }

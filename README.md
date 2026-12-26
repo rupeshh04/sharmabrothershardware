@@ -11,6 +11,7 @@ A responsive, multi-page static website built with HTML, CSS, and vanilla JavaSc
 - `js/main.js` – Accessible mobile navigation, dynamic year, catalog search/filtering, and image preview lightbox
 - `assets/shop-banner.webp` – Shop banner (`2048×752`)
 - `assets/brands/*.svg` – Crisp brand logo badges (`15` brands including featured Authorised Partners: **Xtra Power**, **SGW**, and **HiMAX**)
+- `assets/gallery/*.webp` – Real shop photo gallery (`8` photos) used in the responsive home page slider
 - `assets/products/*.webp` – Studio product photos (`800×600` WebP) across all 6 categories
 
 ## Run locally
